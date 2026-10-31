@@ -24,7 +24,7 @@ namespace CoreAppUWP.Helpers
         /// </summary>
         /// <param name="control">The element from which to read the property value.</param>
         /// <returns>The HeaderIcon.</returns>
-        public static object GetHeaderIcon(SettingsExpander control)
+        public static object GetHeaderIcon(this SettingsExpander control)
         {
             return control.GetValue(HeaderIconProperty);
         }
@@ -34,7 +34,7 @@ namespace CoreAppUWP.Helpers
         /// </summary>
         /// <param name="control">The element on which to set the attached property.</param>
         /// <param name="value">The property value to set.</param>
-        public static void SetHeaderIcon(SettingsExpander control, object value)
+        public static void SetHeaderIcon(this SettingsExpander control, object value)
         {
             control.SetValue(HeaderIconProperty, value);
         }
@@ -45,7 +45,7 @@ namespace CoreAppUWP.Helpers
             await element.ResumeOnLoadedAsync();
             if (element.FindDescendant<Expander>() is Expander expander && expander.Header is SettingsCard settings)
             {
-                SettingsCardHelper.SetHeaderIcon(settings, e.NewValue);
+                settings.SetHeaderIcon(e.NewValue);
             }
         }
 

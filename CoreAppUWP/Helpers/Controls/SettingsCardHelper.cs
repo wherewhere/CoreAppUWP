@@ -24,7 +24,7 @@ namespace CoreAppUWP.Helpers
         /// </summary>
         /// <param name="control">The element from which to read the property value.</param>
         /// <returns>The HeaderIcon.</returns>
-        public static object GetHeaderIcon(SettingsCard control)
+        public static object GetHeaderIcon(this SettingsCard control)
         {
             return control.GetValue(HeaderIconProperty);
         }
@@ -34,7 +34,7 @@ namespace CoreAppUWP.Helpers
         /// </summary>
         /// <param name="control">The element on which to set the attached property.</param>
         /// <param name="value">The property value to set.</param>
-        public static void SetHeaderIcon(SettingsCard control, object value)
+        public static void SetHeaderIcon(this SettingsCard control, object value)
         {
             control.SetValue(HeaderIconProperty, value);
         }
