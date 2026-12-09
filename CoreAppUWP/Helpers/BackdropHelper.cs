@@ -22,7 +22,7 @@ namespace CoreAppUWP.Helpers
         DefaultColor,
     }
 
-    public abstract class BackdropHelper<T>
+    public closed class BackdropHelper<T>
     {
         protected readonly T window;
         private readonly WindowsSystemDispatcherQueueHelper m_wsdqHelper;
@@ -177,11 +177,8 @@ namespace CoreAppUWP.Helpers
         protected virtual void Unregister()
         {
             Content.ActualThemeChanged -= FrameworkElement_ThemeChanged;
-            if (m_controller != null)
-            {
-                m_controller.Dispose();
-                m_controller = null;
-            }
+            m_controller?.Dispose();
+            m_controller = null;
         }
 
         public abstract DispatcherQueueThreadSwitcher ResumeForegroundAsync();
